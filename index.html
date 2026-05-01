@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Page -->
+        <div id="login-page" class="view active">
+            <header>
+                <div class="logo">
+                    <i class="fa-solid fa-lock text-gradient"></i>
+                    <span class="text-gradient">Private Chat Portal</span>
+                </div>
+            </header>
+            <main class="hero">
+                <h1>Secure Login</h1>
+                <p>Only two exclusive users can access this chat.</p>
+                <div class="login-form">
+                    <div id="login-error" class="error-msg" style="display:none;"></div>
+                    <input type="text" id="username" placeholder="Username (user1 or user2)" class="input-field">
+                    <input type="password" id="password" placeholder="Password (pass1 or pass2)" class="input-field">
+                    <button id="login-btn" class="primary-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login
+                    </button>
+                </div>
+            </main>
+            <div class="decorative-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="chat-page" class="view">
+            <header class="chat-header">
+                <div class="logo-small" style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-lock text-gradient"></i>
+                    <span id="logged-in-user" style="font-weight: 600; font-size: 1rem;"></span>
+                </div>
+                <div class="chat-status" id="chat-status">
+                    Connecting...
+                </div>
+                <div class="header-actions">
+                    <button id="logout-btn" class="danger-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </header>
+            
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be injected here -->
+            </div>
+            
+            <div class="chat-input-area disabled" id="chat-input-area">
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <button id="upload-btn" class="icon-btn" disabled title="Send an image"><i class="fa-solid fa-image"></i></button>
+                
+                <input type="text" id="message-input" placeholder="Type a message..." disabled>
+                <button id="send-btn" disabled><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
